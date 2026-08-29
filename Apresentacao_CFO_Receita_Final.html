@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFO 2026 - Receita Federal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --bg: #0b111a;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --accent: #00e5ff;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Estilo de Impressão para exportar PDF perfeitamente */
+        @media print {
+            .slide { page-break-after: always; height: 100vh !important; }
+            .no-print { display: none !important; }
+            body { background: #0b111a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(0,229,255,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .content-col { flex: 1; }
+        .image-col { flex: 1; display: flex; justify-content: center; }
+
+        h1, h2, h3 { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; margin-top: 0; }
+        
+        h1 { font-size: clamp(3rem, 6vw, 5rem); color: #fff; margin-bottom: 10px; line-height: 1.1; }
+        h1 span { color: var(--accent); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px; }
+        h3 { font-size: 1.5rem; color: #fff; margin-bottom: 15px; }
+        
+        p, li { font-size: 1.1rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 15px; }
+        ul { list-style: none; padding-left: 0; }
+        li { padding-left: 20px; position: relative; }
+        li::before { content: '►'; position: absolute; left: 0; color: var(--accent); font-size: 0.9rem; top: 4px; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 50px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .img-box {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(0,229,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.05);
+            position: relative;
+        }
+        
+        .img-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .img-box::before {
+            content: 'IMAGEM NÃO ENCONTRADA: Lembre-se de salvar as fotos na mesma pasta!';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            width: 80%;
+            z-index: -1;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border: 1px solid rgba(0,229,255,0.2); }
+        th { background: rgba(0, 229, 255, 0.1); color: var(--accent); font-family: 'Rajdhani'; font-size: 1.3rem; }
+        td { background: rgba(15,23,42,0.6); }
+
+        /* Responsividade para Celular */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .slide { padding: 60px 20px; min-height: auto; }
+            .image-col { order: -1; width: 100%; }
+        }
+
+        /* Nav para tela */
+        .floating-nav {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            background: rgba(0,0,0,0.6);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Rajdhani';
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Capa -->
+    <div class="slide" id="slide1">
+        <div class="container" style="flex-direction: column; text-align: center;">
+            <div class="badge">PROJETO INSTITUCIONAL</div>
+            <h1>CFO <span>2026</span></h1>
+            <h3 style="font-size: 2rem; color: var(--text-muted);">FORMAÇÃO DE OFICIAIS</h3>
+            <div style="width: 80px; height: 3px; background: var(--accent); margin: 20px auto;"></div>
+            <h3 style="color: #fff;">RECEITA FEDERAL</h3>
+            <p>Responsável: Pato Mosley - Assistente de Supervisor</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Identificação -->
+    <div class="slide" id="slide2">
+        <div class="container">
+            <div class="content-col">
+                <h2>IDENTIFICAÇÃO DO PROJETO</h2>
+                <p>O Projeto CFO tem como objetivo selecionar, filtrar e capacitar os melhores candidatos do efetivo por meio de um processo seletivo rigoroso e prático, garantindo a excelência operacional dos futuros oficiais.</p>
+                <p>A principal premissa deste projeto é a formação de membros exemplares, mostrando postura, honra e dignidade ao vestir a farda e representar a Receita Federal, apoiando ativamente no crescimento da corporação.</p>
+                
+                <div class="card">
+                    <h3 style="color: var(--accent);">Versatilidade Operacional</h3>
+                    <p style="color: #fff; margin-bottom: 0;">Diferente de formações focadas em uma única função, o Oficial graduado possuirá proficiência total nas quatro funções de patrulhamento (P1, P2, P3 e P4). Estará habilitado para assumir qualquer posição em operações.</p>
+                </div>
+            </div>
+            <div class="image-col">
+                <div class="img-box">
+                    <img src="watermarked_img_6954380983579434759.jpg" alt="Oficial da Receita" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Integridade -->
+    <div class="slide" id="slide3">
+        <div class="container" style="flex-direction: column;">
+            <div style="width: 100%;">
+                <h2>POLÍTICA DE INTEGRIDADE E CONDUTA</h2>
+                <p>Espera-se postura ética, responsável e comprometida em todas as fases do processo. A corporação adota a política de <strong style="color: var(--accent);">tolerância zero</strong>.</p>
+            </div>
+            
+            <div style="display: flex; gap: 20px; width: 100%; flex-wrap: wrap;">
+                <div class="card" style="flex: 1; min-width: 300px; border-left-color: #ff4d4d;">
+                    <h3 style="color: #ff4d4d;">PROIBIÇÃO DE FRAUDE</h3>
+                    <p style="color: #fff;">Qualquer tentativa de fraude, cola ou desonestidade durante o processo seletivo resultará em <strong>desclassificação imediata e permanente</strong> do candidato.</p>
+                </div>
+                <div class="card" style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--accent);">USO DE INTELIGÊNCIA ARTIFICIAL</h3>
+                    <p style="color: #fff;">A identificação do uso de I.A. nas respostas da triagem teórica resultará em <strong>desclassificação automática e imediata</strong>, sem direito a recurso.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Fase 1 -->
+    <div class="slide" id="slide4">
+        <div class="container">
+            <div class="image-col">
+                <div class="img-box">
+                    <img src="watermarked_img_15071285663247766822.jpg" alt="Sala de Briefing" onerror="this.style.display='none'">
+                </div>
+            </div>
+            <div class="content-col">
+                <h2>FASE 1: TRIAGEM TEÓRICA</h2>
+                <p>O filtro inicial para validar o conhecimento técnico e regulamentar. Garante que apenas os mais preparados avancem para o curso prático.</p>
+                
+                <div class="card" style="padding: 15px 25px;">
+                    <h3 style="color: var(--accent); font-size: 1.3rem;">1. Diretrizes de Roleplay</h3>
+                    <p style="margin-bottom: 0;">Conhecimento dos regulamentos gerais da cidade e das diretrizes vigentes.</p>
+                </div>
+                <div class="card" style="padding: 15px 25px;">
+                    <h3 style="color: var(--accent); font-size: 1.3rem;">2. Normas Internas (POPs)</h3>
+                    <p style="margin-bottom: 0;">Domínio absoluto das normas e Procedimentos Operacionais Padrão.</p>
+                </div>
+                <div class="card" style="padding: 15px 25px;">
+                    <h3 style="color: var(--accent); font-size: 1.3rem;">3. Tomada de Decisão</h3>
+                    <p style="margin-bottom: 0;">Resolução de perguntas situacionais e avaliação de senso crítico.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Fase 2 -->
+    <div class="slide" id="slide5">
+        <div class="container">
+            <div class="content-col">
+                <h2>FASE 2: MÓDULOS PRÁTICOS</h2>
+                <p>Rigorosos treinamentos práticos, divididos por especialidades, garantindo que o Oficial domine todas as posições da viatura (P1 ao P4).</p>
+                
+                <ul>
+                    <li><strong style="color: var(--accent);">Condução Tática (P1):</strong> Direção evasiva, acompanhamento e interceptação.</li>
+                    <li><strong style="color: var(--accent);">Combate e Abordagem (P2-P4):</strong> Tiro tático, controle de área e procedimentos seguros de abordagem.</li>
+                    <li><strong style="color: var(--accent);">Modulação de Rádio:</strong> Comunicação assertiva no COPOM e chamados QRR/QRu.</li>
+                    <li><strong style="color: var(--accent);">TAF de Oficial:</strong> Preparo físico exemplar, superior ao recrutamento.</li>
+                </ul>
+            </div>
+            <div class="image-col">
+                <div class="img-box">
+                    <img src="watermarked_img_10965754190188980798.jpg" alt="Viatura" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Cronograma -->
+    <div class="slide" id="slide6">
+        <div class="container" style="flex-direction: column; width: 100%;">
+            <div style="width: 100%;">
+                <h2>CRONOGRAMA (2 SEMANAS)</h2>
+                <table>
+                    <tr>
+                        <th style="width: 15%;">Semana</th>
+                        <th style="width: 25%;">Foco</th>
+                        <th style="width: 60%;">Atividades e Avaliação</th>
+                    </tr>
+                    <tr>
+                        <td style="color: #fff; font-weight: bold;">SEMANA 1</td>
+                        <td><span class="badge" style="margin:0; font-size:1rem;">CAPACITAÇÃO</span></td>
+                        <td>Execução do TAF de Oficial, aulas de direção (P1), aulas de tiro e abordagem (P2-P4) e treinamento de modulação no COPOM.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #fff; font-weight: bold;">SEMANA 2</td>
+                        <td><span class="badge" style="margin:0; font-size:1rem; color: #ff9900; border-color: #ff9900; background: rgba(255,153,0,0.1);">OBSERVAÇÃO</span></td>
+                        <td>Prática da teoria em patrulhamento. Análise rigorosa de relatórios, frequência, qualidade das abordagens, Roleplay, companheirismo e eficácia no QRR.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Formatura -->
+    <div class="slide" id="slide7">
+        <div class="container">
+            <div class="content-col">
+                <h2>FASE 3: FORMATURA OFICIAL</h2>
+                <p>Ao concluir as 2 semanas do processo de formação com êxito, o candidato passará por sua formatura oficial (evento interno e exclusivo).</p>
+                
+                <div class="card">
+                    <h3 style="color: var(--accent);">Objetivos da Cerimônia</h3>
+                    <ul>
+                        <li>Apresentação exclusiva dos novos graduados.</li>
+                        <li>Exaltação dos méritos do formando aos demais companheiros de farda.</li>
+                        <li>Oficialização pública da promoção e conclusão do curso.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="image-col">
+                <div class="img-box">
+                    <img src="watermarked_img_1976174919066519100.jpg" alt="Formatura" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-nav no-print">
+        <a href="#slide1" class="btn">INÍCIO</a>
+        <button class="btn" onclick="window.print()">SALVAR EM PDF</button>
+    </div>
+
+</body>
+</html>
